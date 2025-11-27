@@ -1,0 +1,27 @@
+# dependencies
+node_modules/*
+
+# production build output
+dist/
+
+# logs
+logs/
+
+# environment variables
+.env
+.env.*
+
+# coverage reports
+coverage/
+
+# IDE and editor settings
+.idea/
+.vscode/
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+
+
+

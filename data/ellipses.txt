@@ -1,0 +1,11 @@
+# Format: id;x1,y1;x2,y2
+# Lines starting with # or empty lines are ignored.
+
+ellipse:first;-6,-2;4,3
+ellipse:second;0,0;6,6
+ellipse:invalid-missing-point;3,1
+ellipse:invalid-values;a,2;4,5
+ellipse:degenerate;1,1;1,1
+ellipse:third;-10,-4;2,5
+
+

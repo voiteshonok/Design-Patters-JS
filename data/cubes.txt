@@ -1,0 +1,13 @@
+# Format: id;x1,y1,z1;x2,y2,z2
+
+cube:first;-1,-1,-1;1,1,1
+cube:shifted;0,0,0;4,4,4
+cube:invalid-missing;0,0,0
+cube:invalid-numeric;a,0,0;1,1,1
+cube:degenerate;2,2,2;2,2,5
+cube:uneven;-3,-3,-3;3,4,3
+cube:third;-2,-2,-2;2,2,2
+
+
+
+
