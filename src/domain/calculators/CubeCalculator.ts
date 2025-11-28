@@ -132,6 +132,21 @@ class CubeCalculator {
   private static sliceHeight(min: number, max: number): number {
     return Math.max(0, max - min);
   }
+
+  static calculateMinDistanceToOrigin(cube: Cube): number {
+    CubeCalculator.validator.validate(cube);
+
+    if (cube.points.length === 0) {
+      throw new InvalidCubeException('Cube must have at least one point to calculate distance to origin.');
+    }
+
+    const distances = cube.points.map((point) => {
+      const { x, y, z } = point;
+      return Math.sqrt(x * x + y * y + z * z);
+    });
+
+    return Math.min(...distances);
+  }
 }
 
 export default CubeCalculator;

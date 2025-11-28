@@ -37,6 +37,20 @@ class EllipseCalculator {
     return Math.abs(rx - ry) < Number.EPSILON;
   }
 
+  static calculateDistanceToOrigin(ellipse: Ellipse): number {
+    EllipseCalculator.validator.validate(ellipse);
+    const [firstPoint, secondPoint] = ellipse.points;
+
+    if (!firstPoint || !secondPoint) {
+      throw new InvalidEllipseException('Ellipse must be defined by two points to calculate distance to origin.');
+    }
+
+    const centerX = (firstPoint.x + secondPoint.x) / 2;
+    const centerY = (firstPoint.y + secondPoint.y) / 2;
+
+    return Math.sqrt(centerX * centerX + centerY * centerY);
+  }
+
   private static extractRadii(ellipse: Ellipse): Radii {
     EllipseCalculator.validator.validate(ellipse);
     const [firstPoint, secondPoint] = ellipse.points;

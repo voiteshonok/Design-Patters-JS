@@ -81,4 +81,49 @@ describe('EllipseCalculator', () => {
       expect(() => EllipseCalculator.isCircle(ellipse)).toThrow(InvalidEllipseException);
     });
   });
+
+  describe('calculateDistanceToOrigin', () => {
+    it('calculates distance from center to origin when ellipse is centered at origin', () => {
+      const ellipse = createEllipse([
+        { x: -5, y: -3 },
+        { x: 5, y: 3 },
+      ]);
+      const distance = EllipseCalculator.calculateDistanceToOrigin(ellipse);
+      expect(distance).toBe(0);
+    });
+
+    it('calculates distance from center to origin when ellipse is offset', () => {
+      const ellipse = createEllipse([
+        { x: 0, y: 0 },
+        { x: 4, y: 2 },
+      ]);
+      const distance = EllipseCalculator.calculateDistanceToOrigin(ellipse);
+      const centerX = (0 + 4) / 2;
+      const centerY = (0 + 2) / 2;
+      const expected = Math.sqrt(centerX * centerX + centerY * centerY);
+      expect(distance).toBeCloseTo(expected);
+    });
+
+    it('calculates distance for ellipse centered at (3, 4)', () => {
+      const ellipse = createEllipse([
+        { x: 1, y: 2 },
+        { x: 5, y: 6 },
+      ]);
+      const distance = EllipseCalculator.calculateDistanceToOrigin(ellipse);
+      const centerX = (1 + 5) / 2;
+      const centerY = (2 + 6) / 2;
+      const expected = Math.sqrt(centerX * centerX + centerY * centerY);
+      expect(distance).toBeCloseTo(expected);
+      expect(distance).toBeCloseTo(5); // sqrt(3^2 + 4^2) = 5
+    });
+
+    it('throws InvalidEllipseException when ellipse has invalid definition', () => {
+      const ellipse = createEllipse([
+        { x: -3, y: 1 },
+        { x: -3, y: 5 },
+      ]);
+      expect(() => EllipseCalculator.calculateDistanceToOrigin(ellipse))
+        .toThrow(InvalidEllipseException);
+    });
+  });
 });

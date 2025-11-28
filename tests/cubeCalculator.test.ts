@@ -95,4 +95,50 @@ describe('CubeCalculator', () => {
       );
     });
   });
+
+  describe('calculateMinDistanceToOrigin', () => {
+    it('calculates minimum distance when cube is centered at origin', () => {
+      const cube = createCube({
+        minX: -1, minY: -1, minZ: -1, edgeLength: 2,
+      });
+      const distance = CubeCalculator.calculateMinDistanceToOrigin(cube);
+      // The closest point to origin is at (-1, -1, -1) with distance sqrt(3)
+      expect(distance).toBeCloseTo(Math.sqrt(3));
+    });
+
+    it('calculates minimum distance when cube is offset from origin', () => {
+      const cube = createCube({
+        minX: 2, minY: 2, minZ: 2, edgeLength: 2,
+      });
+      const distance = CubeCalculator.calculateMinDistanceToOrigin(cube);
+      // The closest point is (2, 2, 2) with distance sqrt(12) = 2*sqrt(3)
+      expect(distance).toBeCloseTo(Math.sqrt(12));
+    });
+
+    it('calculates minimum distance when cube touches origin', () => {
+      const cube = createCube({
+        minX: 0, minY: 0, minZ: 0, edgeLength: 2,
+      });
+      const distance = CubeCalculator.calculateMinDistanceToOrigin(cube);
+      // The closest point is (0, 0, 0) with distance 0
+      expect(distance).toBe(0);
+    });
+
+    it('calculates minimum distance for cube with one vertex at origin', () => {
+      const cube = createCube({
+        minX: 0, minY: 0, minZ: 0, edgeLength: 3,
+      });
+      const distance = CubeCalculator.calculateMinDistanceToOrigin(cube);
+      expect(distance).toBe(0);
+    });
+
+    it('calculates minimum distance for cube in negative quadrant', () => {
+      const cube = createCube({
+        minX: -3, minY: -3, minZ: -3, edgeLength: 2,
+      });
+      const distance = CubeCalculator.calculateMinDistanceToOrigin(cube);
+      // The closest point is (-1, -1, -1) with distance sqrt(3)
+      expect(distance).toBeCloseTo(Math.sqrt(3));
+    });
+  });
 });
